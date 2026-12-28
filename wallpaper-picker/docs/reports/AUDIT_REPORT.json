@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-22",
+  "backup": "~/.local/state/wallpaper-picker/backups/audit-20261022-160847",
+  "python_tests": {
+    "passed": 48
+  },
+  "qml_components": "AUDIT_QML_OK: assignments, lock preview, 150 items, max 8 cards, 0 when closed",
+  "python_syntax": "passed",
+  "bash_syntax": "passed",
+  "json_syntax": "passed",
+  "lua_autostart_syntax": "passed",
+  "qmllint": {
+    "exit_code": 255,
+    "output": "",
+    "passed": false
+  },
+  "catalog": {
+    "items": 150,
+    "previews": 150,
+    "errors": [],
+    "cold_seconds": 0.043,
+    "warm_seconds": 0.026,
+    "project_reads_first": 150,
+    "project_reads_incremental": 0,
+    "project_json_unchanged": true,
+    "engine": "~/.local/share/linux-wallpaperengine-kde/linux-wallpaperengine"
+  },
+  "graphics_session_tests": {
+    "performed": false,
+    "reason": "Hyprland socket unavailable and awww socket permission denied"
+  },
+  "cpu_gpu_benchmark_performed": false,
+  "resident_memory_measured": false,
+  "documentation": {
+    "kind": "historical report",
+    "home_paths": "absolute user home paths abbreviated with ~ for publication",
+    "file_lists": "paths in modified/added describe the layout at the recorded date",
+    "test_results": "historical values retained; current verification is documented in tests/README.md"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "backup": "~/Backups/wallpaper-picker-live-smart-20261023-132018",
+  "date": "2026-10-23T13:37:24.871149",
+  "modified": [
+    "Picker.qml",
+    "shell.qml",
+    "backend/service.py"
+  ],
+  "added": [
+    "LiveController.qml",
+    "backend/live_preview.py",
+    "backend/outside_clicks.py",
+    "backend/outside_clicks.lua",
+    "backend/test_live_preview.py",
+    "backend/test_outside_clicks.py",
+    "backend/verify_live_qml.py",
+    "LIVE_SMART.md",
+    "LIVE_SMART_REPORT.json"
+  ],
+  "protected_files_verified": 98,
+  "backup_files_verified": 136,
+  "tests": {
+    "python": {
+      "passed": 78
+    },
+    "qml_existing": "passed_offscreen",
+    "qml_keyboard_mouse_controller": "passed_offscreen_mock_renderer",
+    "lua_pointer_callbacks": "passed_mock_compositor"
+  },
+  "graphical_validation": "pending: Wayland and Hyprland sockets return Operation not permitted",
+  "renderers": {
+    "static": "awww, existing fade 0.6s",
+    "animated": "linux-wallpaperengine, existing one owned process per output"
+  },
+  "dependencies": {
+    "hyprland": "0.56.2-4",
+    "quickshell": "0.3.2 revision 4f508be500dea6e5732cc3d50382a0048b17e7b1"
+  },
+  "persistent_config_changed": false,
+  "hyprland_config_changed": false,
+  "desktop_services_restarted": false,
+  "documentation": {
+    "kind": "historical report",
+    "home_paths": "absolute user home paths abbreviated with ~ for publication",
+    "file_lists": "paths in modified/added describe the layout at the recorded date",
+    "test_results": "historical values retained; current verification is documented in tests/README.md"
+  }
+}

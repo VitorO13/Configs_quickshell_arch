@@ -1,0 +1,28 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local credentials and agent state
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+
+# Editor, runtime and backup artifacts
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.log
+*.bak
+*.orig
+core
+core.*

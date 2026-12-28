@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+case "${1:-toggle}" in
+  toggle|close)
+    action="${1:-toggle}"
+    if quickshell -c login-picker ipc call picker "$action" 2>/dev/null; then exit 0; fi
+    quickshell -c login-picker --no-duplicate --daemonize
+    for attempt in {1..30}; do
+      if quickshell -c login-picker ipc call picker "$action" 2>/dev/null; then exit 0; fi
+      sleep 0.1
+    done
+    echo 'Não foi possível iniciar o seletor de login.' >&2; exit 1 ;;
+  stop) exec quickshell -c login-picker kill ;;
+  *) echo 'Uso: login-picker [toggle|close|stop]' >&2; exit 2 ;;
+esac

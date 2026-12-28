@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+call_picker() {
+    if quickshell -c wallpaper-picker ipc call picker "$@" 2>/dev/null; then
+        return 0
+    fi
+    quickshell -c wallpaper-picker --no-duplicate --daemonize
+    for attempt in {1..30}; do
+        if quickshell -c wallpaper-picker ipc call picker "$@" 2>/dev/null; then
+            return 0
+        fi
+        sleep 0.1
+    done
+    echo 'O seletor não iniciou. Execute wallpaper-picker diagnose.' >&2
+    return 1
+}
+case "${1:-toggle}" in
+    start) exec quickshell -c wallpaper-picker --no-duplicate --daemonize ;;
+    toggle|close) call_picker "${1:-toggle}" ;;
+    apply)
+        [[ $# == 2 && -f "$2" ]] || { echo 'Uso: wallpaper-picker apply /caminho/do/wallpaper' >&2; exit 2; }
+        call_picker apply "$2"
+        ;;
+    diagnose) exec python "$HOME/.config/quickshell/wallpaper-picker/backend/diagnose.py" ;;
+    stop) exec quickshell -c wallpaper-picker kill ;;
+    *) echo 'Uso: wallpaper-picker [toggle|start|close|stop|diagnose|apply CAMINHO]' >&2; exit 2 ;;
+esac

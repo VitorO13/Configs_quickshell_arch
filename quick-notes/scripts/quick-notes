@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# No crash dumps may serialize session-only notes.
+ulimit -c 0
+
+call_panel() {
+    if qs -c quick-notes ipc call panel "$1" 2>/dev/null; then return; fi
+    qs -c quick-notes --no-duplicate --daemonize
+    for attempt in {1..40}; do
+        if qs -c quick-notes ipc call panel "$1" 2>/dev/null; then return; fi
+        sleep 0.1
+    done
+    echo 'O painel não iniciou. Execute quick-notes diagnose.' >&2
+    return 1
+}
+
+case "${1:-toggle}" in
+    start) exec qs -c quick-notes --no-duplicate --daemonize ;;
+    toggle) call_panel toggle ;;
+    close) qs -c quick-notes ipc call panel close 2>/dev/null || true ;;
+    stop) qs -c quick-notes kill 2>/dev/null || true ;;
+    status) exec qs -c quick-notes ipc call panel status ;;
+    diagnose)
+        qs --version
+        hyprctl version
+        qs -c quick-notes ipc call panel status
+        ;;
+    *) echo 'Uso: quick-notes [start|toggle|close|stop|status|diagnose]' >&2; exit 2 ;;
+esac
