@@ -57,7 +57,7 @@ Item {
     Text {
         visible: root.width >= 850
         x: 265; y: 25
-        text: root.terminal ? "Kitty" : "Somente nesta sessão"
+        text: root.terminal ? "" : ""
         color: root.theme.muted; font.family: root.theme.family; font.pixelSize: 11
     }
     PanelButton {
@@ -70,7 +70,7 @@ Item {
         x: 8; y: 62; width: parent.width - 16; height: parent.height - 70
         visible: !root.terminal
         RowLayout {
-            id: toolbar
+            id: toolbarn
             x: 10; y: 4; width: parent.width - 20; height: 36; spacing: 6
             PanelButton {
                 visible: root.compact
@@ -79,12 +79,19 @@ Item {
             }
             PanelButton {
                 theme: root.theme; text: "+ Nova nota"
+                enabled: notes.initialized
                 onClicked: notes.createNote()
             }
             Item { Layout.fillWidth: true }
             Text {
-                text: "Somente nesta sessão"
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignRight
+                elide: Text.ElideRight
+                text: root.controller.notesStore.status
                 color: root.theme.muted; font.family: root.theme.family; font.pixelSize: 11
+                ToolTip.visible: statusHover.hovered
+                ToolTip.text: text
+                HoverHandler { id: statusHover }
             }
         }
         Rectangle {
@@ -95,6 +102,7 @@ Item {
                 x: root.compact ? 0 : 188; y: 0
                 width: parent.width - x; height: parent.height
                 theme: root.theme
+                storage: root.controller.notesStore
                 onSelected: root.listOpen = false
                 onCloseRequested: root.controller.command({action: "close"})
             }

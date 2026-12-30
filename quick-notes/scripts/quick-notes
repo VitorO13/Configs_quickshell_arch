@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# No crash dumps may serialize session-only notes.
+# Avoid writing note contents into crash dumps.
 ulimit -c 0
 
 call_panel() {

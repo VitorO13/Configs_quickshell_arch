@@ -8,7 +8,7 @@ recursos compartilhados estão descritos abaixo.
 | Configuração | Função | Documentação |
 | --- | --- | --- |
 | `ii` | Shell principal: famílias Illogical Impulse e Waffle, barras, menus e serviços | [Guia do shell](ii/README.md) |
-| `quick-notes` | Notas temporárias e terminal Kitty dedicado | [Guia de notas](quick-notes/README.md) |
+| `quick-notes` | Notas persistentes e terminal Kitty dedicado | [Guia de notas](quick-notes/README.md) |
 | `wallpaper-picker` | Wallpapers estáticos e animados, prévia e associações por monitor/workspace | [Guia de wallpapers](wallpaper-picker/README.md) |
 | `login-picker` | Personalização do tema de login SDDM `hyprlock-glass` | [Guia do seletor de login](login-picker/README.md) |
 
@@ -81,7 +81,7 @@ login-picker toggle
 
 Esses comandos abrem os painéis e podem iniciá-los quando ainda não estiverem
 ativos. O `ii` é iniciado separadamente, conforme o autostart da sessão.
-Encerrar `quick-notes` descarta suas notas em memória e encerra o terminal dedicado.
+Encerrar `quick-notes` mantém as notas salvas em disco e encerra o terminal dedicado.
 
 ## Desenvolvimento e validação
 
@@ -104,7 +104,8 @@ Consulte [o guia de desenvolvimento](docs/DESENVOLVIMENTO.md),
 
 Preferências, notas persistentes do `ii`, conversas de IA e credenciais são
 consultadas fora desta árvore, conforme [o guia do shell](ii/README.md).
-As notas do painel `quick-notes` permanecem somente na memória do processo.
+As notas do painel `quick-notes` são salvas automaticamente em
+`$XDG_STATE_HOME/quick-notes/notes.json` (padrão: `~/.local/state/quick-notes/notes.json`).
 Relatórios de diagnóstico podem conter caminhos locais e informações da máquina.
 
 Os documentos técnicos históricos do wallpaper são identificados como tal e

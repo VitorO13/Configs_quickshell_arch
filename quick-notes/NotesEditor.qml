@@ -6,7 +6,7 @@ import QtQuick.Layouts
 Item {
     id: root
     required property var theme
-    required property int noteId
+    required property double noteId
     property alias title: titleField.text
     property alias content: editor.text
     readonly property bool edited: editor.length > 0
@@ -50,7 +50,7 @@ Item {
             }
             PanelButton {
                 theme: root.theme; text: "−"
-                ToolTip.text: "Excluir esta nota da sessão"
+                ToolTip.text: "Excluir esta nota permanentemente"
                 onClicked: root.removeRequested()
             }
         }

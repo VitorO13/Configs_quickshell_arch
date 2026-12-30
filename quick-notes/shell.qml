@@ -17,6 +17,8 @@ ShellRoot {
     }
     Component.onCompleted: Quickshell.watchFiles = false
     Theme { id: panelTheme }
+    readonly property alias notesStore: notesStorage
+    NotesStore { id: notesStorage }
     Process {
         id: backend
         command: ["python", "-B", "-u", Quickshell.shellPath("backend/terminal.py")]

@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtTest
 import ".." as Panel
@@ -11,6 +12,15 @@ TestCase {
     Component {
         id: sessionComponent
         Panel.NotesSession { width: 800; height: 500; theme: testTheme }
+    }
+    Component {
+        id: storageComponent
+        QtObject {
+            property bool loaded: false
+            property var initialState: ({version: 1, notes: [], selectedId: -1, nextId: 1})
+            property var lastSaved: null
+            function save(state) { lastSaved = JSON.parse(JSON.stringify(state)); }
+        }
     }
     function makeSession() { return createTemporaryObject(sessionComponent, test); }
     function findEditor(item) {
@@ -69,5 +79,46 @@ TestCase {
         const independent = makeSession();
         compare(independent.notes.length, 1);
         compare(independent.current.content, "");
+    }
+    function test_persistent_notebook_restores_without_overwriting_on_load() {
+        const storage = createTemporaryObject(storageComponent, test);
+        const session = createTemporaryObject(sessionComponent, test, {storage});
+        compare(session.notes.length, 0);
+        verify(!session.initialized);
+        session.createNote();
+        compare(session.notes.length, 0);
+        storage.initialState = {version: 1, notes: [
+            {noteId: 3, title: "Primeira", content: "ação ☕\nlinha 2"},
+            {noteId: 7, title: "Segunda", content: "outra"}
+        ], selectedId: 7, nextId: 10};
+        storage.loaded = true;
+        verify(session.initialized);
+        compare(session.notes.length, 2);
+        compare(session.current.noteId, 7);
+        compare(session.notes[0].content, "ação ☕\nlinha 2");
+        compare(storage.lastSaved, null);
+        session.current.title = "Novo título";
+        session.current.content = "Editado";
+        compare(storage.lastSaved.notes[1].title, "Novo título");
+        compare(storage.lastSaved.notes[1].content, "Editado");
+        session.selectNote(3);
+        compare(storage.lastSaved.selectedId, 3);
+        session.removeNote(7);
+        compare(storage.lastSaved.notes.length, 1);
+        session.createNote();
+        compare(session.selectedId, 10);
+        compare(storage.lastSaved.nextId, 11);
+        const restoredStorage = createTemporaryObject(storageComponent, test, {
+            loaded: true, initialState: storage.lastSaved
+        });
+        const restored = createTemporaryObject(sessionComponent, test, {storage: restoredStorage});
+        compare(restored.notes.length, 2);
+        compare(restored.selectedId, 10);
+        compare(restored.notes[0].content, "ação ☕\nlinha 2");
+        session.removeNote(3);
+        session.removeNote(10);
+        compare(storage.lastSaved.notes.length, 1);
+        compare(storage.lastSaved.notes[0].content, "");
+        compare(storage.lastSaved.selectedId, session.current.noteId);
     }
 }

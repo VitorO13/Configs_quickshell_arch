@@ -91,7 +91,8 @@ Os seguintes comportamentos precisam de teste manual consciente na máquina-alvo
 | `wallpaper-picker` | Renderização real, cliques externos, monitores e mudanças de workspace |
 | `login-picker` | Seleção, autenticação Polkit e leitura das escolhas pelo tema SDDM instalado |
 
-Iniciar o `ii` ativa serviços reais. `quick-notes stop` descarta documentos.
+Iniciar o `ii` ativa serviços reais. `quick-notes stop` encerra o painel e seu Kitty;
+aguarde “Notas salvas” antes de encerrar (instâncias antigas ainda têm notas voláteis).
 `wallpaper-picker start` pode aplicar associações mesmo com o painel oculto.
 No `login-picker`, clicar fora pode aplicar escolhas pendentes. Não use essas
 operações como comandos de checagem de documentação.
